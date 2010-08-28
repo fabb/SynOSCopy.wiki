@@ -109,11 +109,13 @@ Sequencer controlling stuff has been incorporated into IDs to make it possible t
 
 Per voice the following methods can be invoked:
 
-**/SYN/IDx/Vx/ON,FTi(Fi)**
-Turns on a defined voice. Passed are either the note number or the frequency as third argument. It is also possible to set velocity with arguments four and five. If no velocity value is submitted, the recipient should either use a standard velocity value or use the one from the last received voice on message.
-When the first argument is "T", the third argument is relative to the frequency/note number of the last voice on message.
-The second argument tells if either a note number ("T") or an absolute frequency ("F") is passed with the third argument. *It is important that both possibilities exist for two contrary kinds of synthesizers: 1) drum-machine like ones which trigger a predefined sample which is mapped to a specific key and 2) other synthesizers which play a specific frequency, also think of breath controllers here (or Theremin-like stuff). (One of the problems with integrating SynOSCopy with OMC was that OMC favoured the key-based approach)*
-If the fourth parameter is "T", the fifth argument (velocity) is relative to the last submitted velocity value.
+**/SYN/IDx/Vx/ON,TFTi(Fi)**
+Turns on a defined voice. Passed are either the note number or the frequency as fourth argument. It is also possible to set velocity with arguments five and six. If no velocity value is submitted, the recipient should either use a standard velocity value or use the one from the last received voice on message.
+The first argument tells the receiver to either cut a still sounding voice with the given voice number ("T") or to let the old voice release and play in parallel with the new voice this message creates. **This has a big impact on the 
+receivers' voice management!** In the second case, the receiver has to create a second sounding voice with a different internal voice number. The old voice then is **no more** tweakable from SynOSCopy. *The problem why this was introduced is that a SynOSCopy sender does not know when a voice has finished its release phase after a Voice-Off message has been sent. So a following Voice-On with the same voice number *could* cut a voice in a releasing phase. This is not so bad if the same note number / frequency is played (like in MIDI). But with different frequencies, this easily gets noticed negatively.*
+When the second argument is "T", the fourth argument is relative to the frequency/note number of the last voice on message.
+The third argument tells if either a note number ("T") or an absolute frequency ("F") is passed with the fourth argument. *It is important that both possibilities exist for two contrary kinds of synthesizers: 1) drum-machine like ones which trigger a predefined sample which is mapped to a specific key and 2) other synthesizers which play a specific frequency, also think of breath controllers here (or Theremin-like stuff). (One of the problems with integrating SynOSCopy with OMC was that OMC favoured the key-based approach)*
+If the fifth parameter is "T", the sixt argument (velocity) is relative to the last submitted velocity value.
 *It has a big advantage when notes can be / usually are turned on by frequency and not note number: when multiple controllers control one synth, the synth does not have to keep track which controller's note number means which frequency (dynamic retuning plays a big role in this proposal).*
 
 **/SYN/IDx/Vx/OFF,(Fi)**
