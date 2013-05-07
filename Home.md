@@ -7,7 +7,7 @@ OSC is a versatile protocol which can be used however you prefer to. It is far m
 
 1. There is no standard namespace in OSC for interfacing e.g. a synth;
 1. Connected devices (via Ethernet, WLAN, Bluetooth etc) do not know of each other (and each other's capabilities);
-1. A file format similar to Stardard MIDI File is missing which contains note data etc. to share data between different applications
+1. A file format similar to Standard MIDI File is missing which contains note data etc. to share data between different applications
 
 **This is a proposal for a standardized namespace within OSC.**
 
