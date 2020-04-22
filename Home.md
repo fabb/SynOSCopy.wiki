@@ -60,7 +60,7 @@ If bigger data types are needed in future, the int32 datatype "i" can easily be 
 
 **General arguments** as ID's and voice's **parameters**, **pedals**, **volume**, **velocity**, **program change** and **marker numbers** simply go from minimum 0 to maximum +2147483647.
 Volume is sent linear (linear fader position) but should of course be interpreted logarithmic by the recipient. (So the transmitted volume value is a bit like a percentage of loudness).
-Why? See [[http://www.dr-lex.34sp.com/info-stuff/volumecontrols.html]].
+Why? See [[https://www.dr-lex.be/info-stuff/volumecontrols.html]].
 
 **Panning**'s middle position is 1073741823 (0x 3F FF FF FF). Completely to the left/back/bottom (X-Y-Z) is 0 and completely to the right/front/top is 2147483646 (The maximum 2147483647 is left out and equals 2147483646). (*See above why the quirk*)
 It is up to the recipient if it uses circular panning law but it is recommended.
