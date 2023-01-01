@@ -31,7 +31,7 @@ What is the purpose of this protocol:
 
 # Alternatives
 
-Be sure to also check out [[http://openmediacontrol.wetpaint.com/]] which is not (yet) affiliated with SynOSCopy, but also tries to offer a standardized namespace.
+~~Be sure to also check out http://openmediacontrol.wetpaint.com/ which is not (yet) affiliated with SynOSCopy, but also tries to offer a standardized namespace.~~  [defunct]
 
 This proposal is very tight bound with old MIDI thoughts and just makes small leaps (Synths may be more complicated). As of Fall 2008, a general OSC "Hello" protocol was discussed in the OSC mailing list. This would make it able for connected devices to know each other's capabilities. For synths, then a standard mapping will have to get conceived. Interesting in this matter could be [[http://idmil.org/software/mappingtools]] and [[http://www.gdif.org/]].
 
@@ -266,7 +266,7 @@ Used for bulk transfer data as sending samples, firmware-updates etc.
 
 There is already one Implementation of the ideas for the Processing language from Alvaro: [[http://code.google.com/p/synoscp5/]]
 
-JGGlatt took some of the ideas of SynOSCopy and built his own solution: [[http://home.roadrunner.com/~jgglatt/OSC_Synth/osc_synth.htm]]
+~~JGGlatt took some of the ideas of SynOSCopy and built his own solution: [[http://home.roadrunner.com/~jgglatt/OSC_Synth/osc_synth.htm]]~~ [defunct]
 
 *add other implementations / similar stuff here*
 
